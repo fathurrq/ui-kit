@@ -1,0 +1,115 @@
+.fabWrapper {
+    position: fixed;
+    z-index: 100;
+    filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.2));
+}
+
+.bottomright {
+    bottom: 40px;
+    right: 40px;
+}
+
+.bottomleft {
+    bottom: 40px;
+    left: 40px;
+}
+
+.topright {
+    top: 40px;
+    right: 40px;
+}
+
+.topleft {
+    top: 40px;
+    left: 40px;
+}
+
+.btnFab {
+    width: 64px;
+    height: 64px;
+    position: relative;
+    background: none;
+    border: none;
+    outline: none;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fabTop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--accent-yellow-top, #fff3bf);
+    border-radius: 50%;
+    border: var(--border-width) solid var(--stroke);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    font-size: 32px;
+    color: var(--stroke);
+}
+
+.fabSide {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--accent-yellow-side, #ffe066);
+    border-radius: 50%;
+    border: var(--border-width) solid var(--stroke);
+    z-index: 2;
+}
+
+.iconPlus {
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: block;
+    line-height: 1;
+}
+
+.btnFab:hover {
+    transform: translateY(-4px);
+}
+
+.btnFab:hover .iconPlus {
+    transform: rotate(90deg) scale(1.2);
+}
+
+.btnFab:active {
+    transform: translateY(8px) !important;
+}
+
+.fabTooltip {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%) scale(0.8);
+    background: var(--surface-top);
+    padding: 8px 16px;
+    border: var(--border-width) solid var(--stroke);
+    border-radius: 12px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s;
+    transform-origin: right center;
+    white-space: nowrap;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+}
+
+.btnFab:hover+.fabTooltip {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+/* Adjust tooltip position for left-side FABs */
+.bottomleft .fabTooltip,
+.topleft .fabTooltip {
+    right: auto;
+    left: 80px;
+    transform-origin: left center;
+}

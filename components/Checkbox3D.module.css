@@ -1,0 +1,49 @@
+.checkboxWrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    user-select: none;
+}
+
+.checkboxInput {
+    display: none;
+}
+
+.checkboxBox {
+    width: 28px;
+    height: 28px;
+    border: var(--border-width) solid var(--stroke);
+    border-radius: 8px;
+    background: #fff;
+    position: relative;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.checkboxInput:checked+.checkboxBox {
+    background: var(--accent-blue-top);
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.checkboxBox::after {
+    content: "✓";
+    font-weight: 900;
+    color: var(--stroke);
+    font-size: 20px;
+    display: none;
+}
+
+.checkboxInput:checked+.checkboxBox::after {
+    display: block;
+}
+
+.checkboxLabel {
+    font-weight: 500;
+}

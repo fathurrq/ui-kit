@@ -1,0 +1,110 @@
+.btn3d {
+    position: relative;
+    background: none;
+    border: none;
+    outline: none;
+    padding: 0;
+    cursor: pointer;
+    height: 50px;
+    min-width: 140px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--stroke);
+    margin: 10px 10px 20px 0;
+    transition: transform 0.1s;
+}
+
+.top {
+    width: 100%;
+    height: 100%;
+    background: var(--surface-top);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius);
+    border: var(--border-width) solid var(--stroke);
+    position: relative;
+    z-index: 3;
+    transition: transform 0.2s;
+    overflow: hidden;
+}
+
+.top::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: skewX(-20deg);
+    left: -40px;
+    transition: 0.4s;
+}
+
+.btn3d:hover .top::before {
+    left: 150%;
+}
+
+.bottom {
+    position: absolute;
+    top: var(--depth);
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--surface-side);
+    border-radius: var(--border-radius);
+    border: var(--border-width) solid var(--stroke);
+    z-index: 2;
+}
+
+.bottom::before,
+.bottom::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 10px;
+    background: var(--stroke);
+    bottom: -2px;
+    z-index: 3;
+}
+
+.bottom::before {
+    left: 20%;
+}
+
+.bottom::after {
+    right: 20%;
+}
+
+.shadowLayer {
+    position: absolute;
+    top: var(--shadow-depth);
+    left: -2px;
+    width: calc(100% + 4px);
+    height: 100%;
+    background: var(--shadow);
+    border-radius: var(--border-radius);
+    border: var(--border-width) solid var(--stroke);
+    z-index: 1;
+}
+
+.btn3d:active .top {
+    transform: translateY(var(--depth));
+}
+
+/* Variants */
+.btnBlue .top {
+    background: var(--accent-blue-top);
+}
+
+.btnBlue .bottom {
+    background: var(--accent-blue-side);
+}
+
+.btnRed .top {
+    background: var(--accent-red-top);
+}
+
+.btnRed .bottom {
+    background: var(--accent-red-side);
+}

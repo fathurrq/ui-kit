@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg-color: rgb(83, 143, 55);
+    --surface-top: rgb(255, 255, 238);
+    --surface-side: rgb(229, 229, 199);
+    --stroke: rgb(36, 38, 34);
+    --shadow: rgb(140, 140, 140);
+
+    --accent-blue-top: #a5d8ff;
+    --accent-blue-side: #74c0fc;
+
+    --accent-red-top: #ffc9c9;
+    --accent-red-side: #ffa8a8;
+
+    --accent-yellow-top: #fff3bf;
+    --accent-yellow-side: #ffe066;
+
+    --depth: 10px;
+    --shadow-depth: 14px;
+    --border-radius: 16px;
+    --border-width: 2px;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+html,
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+body {
+    color: var(--stroke);
+    background: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 20px 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}

@@ -1,0 +1,56 @@
+.inputGroup {
+    margin-bottom: 25px;
+}
+
+.label3d {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.inputWrapper {
+    position: relative;
+    height: 50px;
+}
+
+.input3d {
+    width: 100%;
+    height: 100%;
+    padding: 0 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    border: var(--border-width) solid var(--stroke);
+    border-radius: 12px;
+    background: #fff;
+    outline: none;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.2s;
+    box-sizing: border-box;
+}
+
+.inputBg {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 100%;
+    height: 100%;
+    background: var(--stroke);
+    border-radius: 12px;
+    z-index: 1;
+    opacity: 0.2;
+    transition: all 0.2s;
+}
+
+.input3d:focus {
+    transform: translate(2px, 2px);
+}
+
+.input3d:focus~.inputBg {
+    transform: translate(-2px, -2px);
+    opacity: 0.4;
+}
